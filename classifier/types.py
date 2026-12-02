@@ -325,8 +325,8 @@ class Stats(BaseModel):
     classifications: int
     by_outcome: dict[str, int]  # agent outcome -> count
     abstention_rate: float  # share with NEEDS_LEGAL_REVIEW
-    reviewed: int
-    override_rate: float  # reviewed classifications where the human changed the outcome
+    reviewed: int  # review decisions (a classification re-reviewed after a rejected approval counts twice)
+    override_rate: float  # overrides / review decisions: how often people disagree with the agent
     overrides_by_outcome: dict[str, int]  # agent outcome that got overridden -> count
     downgrades_pending: int
     cost_usd_today: float

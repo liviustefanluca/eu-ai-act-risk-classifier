@@ -10,3 +10,4 @@ htmlcov/
 .env
 evals/.cache/
 *.egg-info/
+evals/results/

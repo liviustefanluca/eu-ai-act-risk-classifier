@@ -32,3 +32,30 @@ security-relevant paths.
   `settings.py`, which both use.
 - **Known gap, kept:** if Jev returns a malformed answer after a paid call, that call's cost is not recorded
   against the daily cap. The cost is about $0.0002 per call, so I left it as a follow-up.
+
+## Storage, workflow, audit, demo, auth (`db.py`, `audit.py`, `service.py`, `demo.py`, `auth.py`)
+- **Wrote:** use cases with versions, classifications, review and four-eyes approval, budget caps, stats,
+  hash-chained audit with SQLite triggers, sandboxes, token auth. 73 tests, 100% coverage.
+- **Departures it made, all accepted:**
+  - The lock is an RLock on the shared connection. A lock held only by the service would let sandbox creation
+    and a classification collide in one SQLite transaction.
+  - Engine runs still in flight count against the budget, so parallel requests can't each squeeze under the cap.
+  - The audit-delete escape hatch only opens for tenants that are still demo sandboxes.
+  - Sandbox ids are stored hashed, because they are bearer capabilities.
+  - Audit payloads hold an input hash, not the use-case text.
+- **Checked:** read `review()` line by line. Four-eyes triggers on any downgrade outcome and on any override to
+  a lighter outcome than the agent's.
+- **Changed:** an override to the agent's own outcome was accepted and counted as disagreement, which would
+  inflate the override rate the monitoring relies on. Now refused with "use confirm", with a test. I also fixed
+  the `Stats` docstrings to say the rates are per review decision.
+- **Kept as follow-up:** the budget check uses the full estimate even for runs that will hit the cache, so near
+  the cap a free cached run can be refused. That fails safe.
+
+## Evals (`evals/`)
+- **Wrote:** 20-case golden set, metrics (lenient and strict recall, precision, abstention, citation hit rate,
+  false negatives), eval runner with a CI gate, threshold sweep. 25 tests. It smoke-tested end to end against
+  the real engine with synthetic answers.
+- **Checked:** the gate counts `needs_legal_review` as caught, because a person decides, but fails when a
+  prohibited case is predicted as merely high-risk.
+- **Changed:** ignored `evals/results/` in git.
+- **Labels:** the 20 expected outcomes are v0 labels by the engineer. The user reviews them before the live run.

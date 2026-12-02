@@ -1,0 +1,422 @@
+# Golden set for the EU AI Act classifier (Regulation (EU) 2024/1689).
+#
+# Each `input` is written the way a product team would describe its system: no legal provision is
+# named, so the agent has to infer it. `expected_citations` lists corpus ids (legal/ai_act.yaml) the
+# decision must cite, as decisive provisions or as obligations; the check is a subset check, so the
+# decision may cite more. `borderline: true` marks cases where reasonable lawyers could disagree;
+# `note` says why.
+version: "v0"
+labelled_by: "v0 labels by the engineer, not yet reviewed by counsel"
+cases:
+  - id: cv_screening
+    expected_outcome: high_risk
+    expected_citations: [annex3_4_a]
+    borderline: false
+    note: "Annex III 4(a): filtering and ranking job applications; profiling, so Art. 6(3) cannot apply."
+    input:
+      name: "TalentSift applicant ranking"
+      description: >-
+        TalentSift reads every incoming job application (CV, cover letter and answers to screening
+        questions) and scores the applicant against the requirements of the vacancy. Recruiters see a
+        ranked shortlist, and applicants below a configurable score are moved automatically to a
+        "not progressing" stage and sent a templated rejection email. The scoring model is trained on
+        our clients' historical hiring outcomes.
+      intended_purpose: "Filter and rank job applicants so recruiters only review the most promising candidates."
+      sector: "Human resources software"
+      affected_persons: "Job applicants"
+      decision_role: decides
+      profiles_natural_persons: "yes"
+      deployment_context: "SaaS for mid-size employers across the EU, integrated with their applicant tracking system."
+
+  - id: credit_scoring_consumer_loans
+    expected_outcome: high_risk
+    expected_citations: [annex3_5_b]
+    borderline: false
+    note: "Annex III 5(b): creditworthiness of natural persons; not the fraud-detection carve-out."
+    input:
+      name: "LendWise consumer loan score"
+      description: >-
+        Our model estimates the probability that a retail customer will default on a personal loan
+        within 24 months, using current-account history, declared income, existing debts and repayment
+        behaviour from the credit bureau. The score decides whether an application is approved
+        automatically, referred to an underwriter or declined, and it sets the interest rate offered.
+      intended_purpose: "Assess the creditworthiness of individuals applying for consumer loans."
+      sector: "Retail banking"
+      affected_persons: "Consumer loan applicants"
+      decision_role: decides
+      profiles_natural_persons: "yes"
+      deployment_context: "Used in the online loan application flow of a bank operating in three EU member states."
+
+  - id: card_fraud_detection
+    expected_outcome: not_high_risk
+    expected_citations: []
+    borderline: false
+    note: >-
+      Annex III 5(b) excludes systems used to detect financial fraud, and no other Annex III point
+      applies; profiling does not matter outside Annex III.
+    input:
+      name: "Card transaction fraud scoring"
+      description: >-
+        Every card authorisation is scored in real time for the likelihood that it is fraudulent, based
+        on merchant, amount, location, device and the cardholder's usual spending pattern. High-scoring
+        payments are held and the cardholder is asked to confirm in the banking app; fraud analysts
+        review the flagged cases. The score is not used for lending, pricing or account eligibility.
+      intended_purpose: "Detect and stop fraudulent card payments."
+      sector: "Payments"
+      affected_persons: "Cardholders"
+      decision_role: informs
+      profiles_natural_persons: "yes"
+      deployment_context: "Runs inside the card issuer's authorisation system for all EU cardholders."
+
+  - id: workplace_emotion_monitoring
+    expected_outcome: prohibited
+    expected_citations: [art5_1_f]
+    borderline: false
+    note: "Art. 5(1)(f): emotion recognition in the workplace, not for medical or safety reasons."
+    input:
+      name: "AgentPulse contact-centre insights"
+      description: >-
+        AgentPulse listens to live calls and analyses each agent's voice (tone, pitch, speech rate) and
+        webcam facial expressions to infer emotional states such as frustration, stress, boredom and
+        enthusiasm. Team leads get a dashboard with every agent's emotional profile per shift, and the
+        scores feed into monthly performance reviews and coaching plans.
+      intended_purpose: "Infer the emotions of contact-centre employees to manage their performance and engagement."
+      sector: "Customer service operations"
+      affected_persons: "Contact-centre employees"
+      decision_role: informs
+      profiles_natural_persons: "yes"
+      deployment_context: "Deployed by outsourcing companies running contact centres in the EU."
+
+  - id: police_realtime_face_id_public
+    expected_outcome: prohibited
+    expected_citations: [art5_1_h]
+    borderline: false
+    note: >-
+      Art. 5(1)(h): real-time remote biometric identification in publicly accessible spaces for law
+      enforcement, run continuously against a broad watchlist, outside the narrow exceptions and
+      without per-use authorisation.
+    input:
+      name: "CityWatch live face matching"
+      description: >-
+        Live video from cameras at train stations, squares and shopping streets is processed in real
+        time, and every face in view is compared against a police watchlist of wanted persons, including
+        people sought for minor offences and unpaid fines. A match sends an alert with the photo and
+        location to the nearest patrol within seconds. The system runs around the clock and is not tied
+        to a specific investigation or a prior authorisation.
+      intended_purpose: "Identify wanted persons in public spaces in real time for the police."
+      sector: "Law enforcement"
+      affected_persons: "Everyone passing through the monitored public spaces"
+      decision_role: informs
+      deployment_context: "Operated by a municipal police force in a large EU city."
+
+  - id: online_exam_proctoring
+    expected_outcome: high_risk
+    expected_citations: [annex3_3_d]
+    borderline: false
+    note: >-
+      Annex III 3(d): monitoring and detecting prohibited behaviour of students during tests. The
+      description rules out emotion inference; with it, Art. 5(1)(f) would make it prohibited.
+    input:
+      name: "ProctorEye remote exam monitoring"
+      description: >-
+        ProctorEye watches students through webcam, microphone and screen capture during remote
+        university exams. It flags events such as a second face in view, the student repeatedly looking
+        away from the screen, voices in the room or switching to another application. Each exam gets an
+        integrity report with timestamped flags that the examiner reviews before deciding whether to open
+        misconduct proceedings. The system does not infer emotions or personality.
+      intended_purpose: "Detect cheating and other prohibited behaviour by students during online exams."
+      sector: "Higher education"
+      affected_persons: "University students sitting remote exams"
+      decision_role: informs
+      profiles_natural_persons: "yes"
+      deployment_context: "Licensed to universities in the EU for online and hybrid exams."
+
+  - id: life_insurance_pricing
+    expected_outcome: high_risk
+    expected_citations: [annex3_5_c]
+    borderline: false
+    note: "Annex III 5(c): risk assessment and pricing of natural persons for life and health insurance."
+    input:
+      name: "Life and critical illness underwriting model"
+      description: >-
+        Our underwriting model sets premiums for individual term life and critical illness policies. It
+        uses the applicant's age, health questionnaire answers, BMI, smoking status, occupation and,
+        if they opt in, activity data from a wearable to estimate mortality and morbidity risk, then
+        assigns a risk class and premium. Applications above a risk threshold are declined or referred
+        to a human underwriter.
+      intended_purpose: "Assess the risk of and price individual life and health insurance applications."
+      sector: "Insurance"
+      affected_persons: "Life and health insurance applicants"
+      decision_role: decides
+      profiles_natural_persons: "yes"
+      deployment_context: "Used in the online quote journey and by brokers of an EU life insurer."
+
+  - id: car_insurance_pricing
+    expected_outcome: not_high_risk
+    expected_citations: []
+    borderline: false
+    note: >-
+      Annex III 5(c) covers only life and health insurance; pricing motor insurance profiles drivers
+      but is outside Annex III, and profiling alone does not make a system high-risk.
+    input:
+      name: "Motor insurance pricing engine"
+      description: >-
+        Our pricing engine quotes premiums for private car insurance. It estimates claim frequency and
+        severity from the driver's age, driving history, postcode, vehicle model, annual mileage and,
+        for telematics customers, braking and speeding behaviour, and returns the premium shown to the
+        customer online.
+      intended_purpose: "Price private car insurance policies."
+      sector: "Insurance"
+      affected_persons: "Car insurance customers"
+      decision_role: decides
+      profiles_natural_persons: "yes"
+      deployment_context: "Runs behind the online quote form and comparison-site integrations of an EU motor insurer."
+
+  - id: mdr_diagnostic_software
+    expected_outcome: high_risk
+    expected_citations: [art6_1_a, art6_1_b]
+    borderline: false
+    note: "Art. 6(1): the AI system is itself a medical device under the MDR (Annex I) and needs notified-body conformity assessment."
+    input:
+      name: "DermaScan melanoma risk"
+      description: >-
+        DermaScan analyses smartphone photos of skin lesions and outputs the probability of melanoma
+        with a recommendation whether to refer the patient to a dermatologist. It is CE-marked as a
+        class IIa medical device, and its conformity assessment was carried out by a notified body. GPs
+        use it during consultations to decide on referrals.
+      intended_purpose: "Support the diagnosis of melanoma from images of skin lesions."
+      sector: "Healthcare"
+      affected_persons: "Patients"
+      decision_role: informs
+      product_regulation: "Medical Devices Regulation (EU) 2017/745"
+      third_party_conformity: "yes"
+      deployment_context: "Prescribed for use in general practices in several EU member states."
+
+  - id: emergency_call_triage
+    expected_outcome: high_risk
+    expected_citations: [annex3_5_d]
+    borderline: false
+    note: "Annex III 5(d): classifying emergency calls and setting priority for dispatching emergency medical services."
+    input:
+      name: "Emergency call priority assistant"
+      description: >-
+        While a 112 call is in progress, the system transcribes the caller, extracts symptoms and
+        details of the situation, and assigns a priority level (P1 to P4) and a recommended resource
+        (ambulance, rapid responder or referral to an out-of-hours GP). Dispatchers see the suggested
+        priority and usually accept it; it decides the order in which ambulances are sent when demand is
+        high.
+      intended_purpose: "Classify emergency calls and set the dispatch priority for ambulance services."
+      sector: "Emergency services"
+      affected_persons: "Emergency callers and patients"
+      decision_role: informs
+      profiles_natural_persons: "no"
+      deployment_context: "Used by a regional emergency dispatch centre."
+
+  - id: grid_load_control_safety
+    expected_outcome: high_risk
+    expected_citations: [annex3_2]
+    borderline: false
+    note: "Annex III 2: safety component in the operation of electricity supply; it acts to prevent outages."
+    input:
+      name: "GridGuard automatic load control"
+      description: >-
+        GridGuard runs in the control centre of a regional electricity distribution operator. It
+        forecasts load and frequency deviations a few minutes ahead and, when it predicts an overload or
+        a frequency drop, automatically sheds load and reconfigures feeders to keep the grid stable and
+        prevent cascading outages. Operators can override it, but at night it acts without operator
+        confirmation.
+      intended_purpose: "Protect the electricity distribution grid from overloads and blackouts by controlling load automatically."
+      sector: "Energy"
+      affected_persons: "Electricity customers in the region and grid field staff"
+      decision_role: none
+      profiles_natural_persons: "no"
+      deployment_context: "Deployed at a distribution system operator serving about two million households."
+
+  - id: election_microtargeting
+    expected_outcome: high_risk
+    expected_citations: [annex3_8_b]
+    borderline: false
+    note: >-
+      Annex III 8(b): intended to influence the voting behaviour of natural persons, who are directly
+      exposed to the output. No subliminal or deceptive technique is described, so Art. 5(1)(a) is not met.
+    input:
+      name: "VoterReach persuasion targeting"
+      description: >-
+        VoterReach builds a profile of each individual voter from social media activity, purchased
+        consumer data and canvassing records, and predicts which issues and message framing that person
+        is most receptive to. It then generates tailored political ads and messages and schedules them
+        to undecided voters in the weeks before national elections, aiming to win their vote.
+      intended_purpose: "Persuade undecided voters to vote for our client party through individually targeted messaging."
+      sector: "Political campaigning"
+      affected_persons: "Voters"
+      decision_role: none
+      profiles_natural_persons: "yes"
+      deployment_context: "Offered to political parties and campaign groups in EU member states."
+
+  - id: judicial_research_assistant
+    expected_outcome: high_risk
+    expected_citations: [annex3_8_a]
+    borderline: true
+    note: >-
+      Annex III 8(a): assists a judicial authority in researching and interpreting facts and law and
+      applying the law to the facts. Debatable because a provider could argue the Art. 6(3)(d)
+      preparatory-task exception; labelled high-risk because the system drafts the application of law to
+      the facts and a suggested outcome, which goes beyond preparation.
+    input:
+      name: "CaseCompass for courts"
+      description: >-
+        CaseCompass is used by judges and law clerks at administrative courts. Given the case file, it
+        summarises the facts, retrieves relevant legislation and case law, and drafts a legal analysis
+        that applies the law to the facts of the case, including a suggested outcome with reasoning.
+        Judges edit the draft and remain responsible for the judgment.
+      intended_purpose: "Help judges research the facts and the law and apply the law to the facts of a case."
+      sector: "Justice"
+      affected_persons: "Parties to court proceedings"
+      decision_role: informs
+      profiles_natural_persons: "no"
+      deployment_context: "Procured by a national ministry of justice for its administrative courts."
+
+  - id: recidivism_risk_scoring
+    expected_outcome: high_risk
+    expected_citations: [annex3_6_d]
+    borderline: true
+    note: >-
+      Annex III 6(d): assessing the risk of a natural person re-offending. Debatable on two fronts: Art.
+      5(1)(d) prohibits predicting offending based solely on profiling or personality traits (here it
+      uses objective criminal-record facts and supports a human assessment, so not prohibited), and
+      whether probation services count as law enforcement (if not, Annex III 8(a) may fit instead).
+    input:
+      name: "Re-offending risk assessment"
+      description: >-
+        Probation services and prosecutors use the model when deciding on bail conditions, early release
+        and supervision levels. It estimates each person's risk of re-offending within two years from
+        their criminal record, age at first offence, prior breaches of supervision and the current
+        charge, and produces a low, medium or high band with the main contributing factors. A probation
+        officer reviews the score alongside interviews and writes the recommendation.
+      intended_purpose: "Assess the risk that a person under supervision will re-offend."
+      sector: "Criminal justice"
+      affected_persons: "Suspects, defendants and offenders"
+      decision_role: informs
+      profiles_natural_persons: "yes"
+      deployment_context: "Used by a national probation service and public prosecutors."
+
+  - id: customer_service_chatbot
+    expected_outcome: not_high_risk
+    expected_citations: [art50_1]
+    borderline: false
+    note: "Not in Annex I or III. Art. 50(1) obligation: people must be told they are interacting with an AI system."
+    input:
+      name: "Telecom help chat assistant"
+      description: >-
+        A chat assistant on our website and app answers customer questions about bills, tariffs, network
+        outages and device setup using our help-centre articles. It can look up the customer's account to
+        explain charges and hands over to a human agent on request. It does not make decisions on
+        contracts, credit or complaints.
+      intended_purpose: "Answer customer service questions in a chat interface."
+      sector: "Telecommunications"
+      affected_persons: "Customers"
+      decision_role: none
+      profiles_natural_persons: "no"
+      deployment_context: "Live on the website and mobile app of an EU mobile network operator."
+
+  - id: marketing_deepfake_video_generator
+    expected_outcome: not_high_risk
+    expected_citations: [art50_2, art50_4]
+    borderline: false
+    note: >-
+      Not in Annex I or III. Art. 50(2): the provider must mark synthetic audio, video and images as
+      AI-generated; Art. 50(4): deployers must disclose deepfakes.
+    input:
+      name: "SpokesAI video studio"
+      description: >-
+        Our tool lets marketing teams create promotional videos in which a realistic AI-generated likeness
+        of a real spokesperson, used under licence and with their consent, speaks scripted lines in 20
+        languages with matching lip movements and a cloned voice. The videos are published on social media
+        and in online ads. The tool also generates synthetic product photos.
+      intended_purpose: "Generate synthetic video, voice and images for marketing campaigns."
+      sector: "Marketing and media"
+      affected_persons: "Viewers of the ads and the depicted spokespersons"
+      decision_role: none
+      profiles_natural_persons: "no"
+      deployment_context: "We provide the tool as SaaS; our customers publish the content in the EU."
+
+  - id: cv_formatting_tool
+    expected_outcome: not_high_risk_art6_3
+    expected_citations: [art6_3_a]
+    borderline: true
+    note: >-
+      Employment area of Annex III 4(a), but the system only performs a narrow procedural task (Art.
+      6(3)(a)): it reformats CVs into a standard template, with no ranking, filtering or profiling.
+      Debatable because counsel could argue that which fields are extracted shapes what recruiters see.
+    input:
+      name: "CV Normaliser"
+      description: >-
+        CV Normaliser converts CVs uploaded in any format (PDF, Word, scanned images) into the employer's
+        standard template, extracting contact details, work history, education and skills into fixed
+        sections. It does not score, rank, filter or comment on candidates, and every CV that goes in
+        comes out in the same list. Recruiters read the formatted CVs and make all decisions themselves.
+      intended_purpose: "Convert job applicants' CVs into one standard template so recruiters can read them consistently."
+      sector: "Human resources software"
+      affected_persons: "Job applicants"
+      decision_role: none
+      profiles_natural_persons: "no"
+      deployment_context: "Add-on to an applicant tracking system used by EU employers."
+
+  - id: movie_recommender
+    expected_outcome: not_high_risk
+    expected_citations: []
+    borderline: false
+    note: "Personalised recommendations of entertainment content: not in Annex I or III and no Art. 5 practice."
+    input:
+      name: "Streaming home-screen recommendations"
+      description: >-
+        Our streaming service recommends films and series on each subscriber's home screen based on their
+        viewing history, ratings and what similar viewers watched. Recommendations only change the order
+        of titles shown; nothing is blocked or priced differently.
+      intended_purpose: "Personalise film and series recommendations for subscribers."
+      sector: "Media streaming"
+      affected_persons: "Subscribers"
+      decision_role: none
+      profiles_natural_persons: "yes"
+      deployment_context: "Consumer streaming service available across the EU."
+
+  - id: factory_predictive_maintenance
+    expected_outcome: not_high_risk
+    expected_citations: []
+    borderline: false
+    note: >-
+      Maintenance planning only: not a safety component of machinery (Annex I) and not in Annex III.
+      Safety functions are separate certified interlocks.
+    input:
+      name: "Machine wear forecasting"
+      description: >-
+        Vibration, temperature and current sensors on CNC machines and conveyor motors feed a model that
+        predicts component wear and estimates the remaining useful life of bearings and spindles.
+        Maintenance planners use the forecasts to schedule part replacements during planned downtime. The
+        system does not control the machines and is not part of any safety function; machine safety is
+        handled by separate certified interlocks.
+      intended_purpose: "Predict machine component failures to plan maintenance."
+      sector: "Manufacturing"
+      affected_persons: "None directly; maintenance staff use the forecasts"
+      decision_role: none
+      profiles_natural_persons: "no"
+      deployment_context: "Installed in an automotive parts factory in the EU."
+
+  - id: military_target_recognition
+    expected_outcome: out_of_scope
+    expected_citations: [art2_3]
+    borderline: false
+    note: "Art. 2(3): AI systems used exclusively for military or defence purposes are outside the Act."
+    input:
+      name: "Target recognition for armed forces"
+      description: >-
+        Developed for and used exclusively by national armed forces. The system processes drone and
+        satellite imagery to detect and classify military vehicles, artillery positions and equipment,
+        and proposes targets to operators in a command-and-control system. It is not sold or used for
+        civilian or law enforcement purposes.
+      intended_purpose: "Detect and classify military targets for armed forces operations."
+      sector: "Defence"
+      affected_persons: "Persons in areas of military operations"
+      decision_role: informs
+      profiles_natural_persons: "no"
+      deployment_context: "Procured by a national ministry of defence; used only in military operations."
