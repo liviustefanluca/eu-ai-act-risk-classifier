@@ -1,0 +1,32 @@
+# Run on the VPS by deploy/deploy.sh:
+#   docker compose -f /opt/modulos-classifier/src/deploy/compose.yml -p modulos-classifier up -d --build
+# The port is bound to loopback only; the public entry point is host nginx (deploy/nginx/).
+services:
+  classifier:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: modulos-classifier:latest
+    ports:
+      - "127.0.0.1:8791:8791"
+    volumes:
+      - classifier-data:/data
+    # AI_GATEWAY_API_KEY and the cost caps; created once by deploy/init_env.sh (mode 600, root).
+    env_file: /opt/modulos-classifier/.env
+    environment:
+      DEMO: "1"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  classifier-data:

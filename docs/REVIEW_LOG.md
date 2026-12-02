@@ -71,3 +71,24 @@ security-relevant paths.
   added a test that would catch the regression. 422 bodies echo the input back to the caller only, which is
   the FastAPI default.
 - **Changed:** nothing.
+
+## MCP adapter (`classifier/mcp_server.py`)
+- **Wrote:** 15 tools with typed params and output schemas, read-only hints, a demo walkthrough prompt, a
+  principal resolver, and transport security (Host and Origin checks). 23 tests, 100% coverage, including
+  production auth over real streamable HTTP.
+- **Checked:** validation errors name the field and the rule but never echo the rejected value. Demo tools
+  refuse outside demo mode. The prompt only exists in demo mode.
+- **SDK quirks it found (mcp 2.3):** FastMCP was renamed MCPServer; the protocol is sessionless; a mounted app's
+  lifespan must be entered by the parent; the SDK's client uses `httpx2`.
+- **Changed:** nothing.
+
+## App wiring and deploy (`classifier/app.py`, `deploy/`)
+- **Wrote:** app factory (no module-level app), the MCP lifespan entered from the parent, exact-path rewrite so
+  POST /modulos/mcp isn't redirected, JSON logs without bodies or query strings, Dockerfile (non-root, deps
+  only, runs from source), compose (read-only FS, cap_drop ALL, no-new-privileges, 256 MB), nginx with a rate
+  limit, deploy and env-init scripts. 16 tests.
+- **Checked:** `init_env.sh` greps the key line straight into a mode-600 temp file on the host and only reports
+  "copied" or "not found". The key never crosses the wire or reaches a terminal.
+- **Changed:** `make run` still pointed at the removed module-level app; switched it to the factory.
+- **Kept as follow-up:** no lockfile yet (image builds take the newest allowed versions); single worker by
+  design (SQLite + in-process budget reservations).

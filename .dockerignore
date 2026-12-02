@@ -1,0 +1,19 @@
+# The image needs only pyproject.toml, policy.yaml, legal/ and classifier/ (see deploy/Dockerfile).
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+*.egg-info
+*.db
+*.db-*
+.env
+.env.*
+evals
+tests
+docs
+deploy

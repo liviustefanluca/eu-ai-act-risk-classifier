@@ -34,4 +34,4 @@ sweep:
 check: lint typecheck cov eval
 
 run:
-	DEMO=1 $(PY) -m uvicorn classifier.app:app --port 8791 --reload
+	DEMO=1 $(PY) -m uvicorn classifier.app:create_app --factory --port 8791 --reload
