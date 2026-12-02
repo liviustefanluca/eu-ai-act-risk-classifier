@@ -2,7 +2,7 @@ Option B, deep: a high-risk classification agent for the EU AI Act. I built it a
 
 - Swagger (demo, no sign-in): https://liviustefanluca.cloud/modulos/api/docs — POST /v1/demo/sandboxes, then send X-Sandbox-Id
 - MCP for Claude: claude mcp add --transport http ai-act https://liviustefanluca.cloud/modulos/mcp — then "run the classify_walkthrough prompt"
-- Code: [repo link]
+- Code: https://github.com/liviustefanluca/eu-ai-act-risk-classifier
 
 Python, FastAPI + MCP over one service layer, SQLite. 442 tests, 99% coverage, strict pyright. Decision support, not legal advice.
 
