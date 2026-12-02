@@ -1,0 +1,34 @@
+# Review log: what the coding agents wrote and what I changed
+
+Each module after the contracts was written by a coding subagent against fixed contracts
+(`classifier/types.py`, `ports.py`, `question_ids.py`) and reviewed by me before merging.
+How it was checked each time: ruff, strict pyright, the module's tests, coverage, and a read of the
+security-relevant paths.
+
+## Legal corpus and questions (`legal/ai_act.yaml`, `classifier/questions.py`)
+- **Wrote:** 55 corpus entries (paraphrases, not quotes), 48 Jev instructions that each end with the same
+  injection guard, versions as content hashes. 165 tests.
+- **Checked:** it fetched Art. 2, 5, 6, 49, 50 and Annex III and found no paragraph mismatches. I read the
+  instructions for 5(b), 6(3)(a) and 2(10): carve-outs are encoded (fraud detection, legal persons, "answer no
+  if it ranks people").
+- **Flagged for a lawyer, kept as is:**
+  - Pending amendments: the site shows new Art. 6(1a)-(1c), likely from the Digital Omnibus. The corpus follows
+    the 2024/1689 text, and its version string says so.
+  - Deliberate broadenings: 6(d) is answered yes even when the assessment is based solely on profiling, which
+    Art. 5(1)(d) covers. 4(b) also covers scores that inform decisions. Both lean towards high-risk on purpose.
+  - Some wording draws on recitals (24, 53, 55, 61) and the definitions in Art. 3. That is interpretation and
+    needs a legal read.
+  - Art. 2(10) lifts only the duties of personal-use deployers. The question asks for "yes" only when the
+    assessment concerns that personal use.
+- **Changed:** nothing.
+
+## Jev client (`classifier/jev.py`)
+- **Wrote:** HTTP client in Cherry's wire format, answer validation, 503 retries, 429 → budget error,
+  memory/file caches, fixture and static fakes. 72 tests, 100% coverage, strict pyright clean.
+- **Checked:** transport errors are raised `from None` with only the exception type, because httpx
+  exceptions carry the request and the request carries the bearer key. The repr shows no key. The cache is
+  checked before the key, so replays work offline.
+- **Changed:** the 0.042 $/M price was duplicated in `jev.py` and `settings.py`. Moved it to one constant in
+  `settings.py`, which both use.
+- **Known gap, kept:** if Jev returns a malformed answer after a paid call, that call's cost is not recorded
+  against the daily cap. The cost is about $0.0002 per call, so I left it as a follow-up.

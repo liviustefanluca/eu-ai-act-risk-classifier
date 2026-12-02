@@ -7,6 +7,8 @@ from functools import lru_cache
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+DEFAULT_JEV_INPUT_USD_PER_MILLION = 0.042  # list price; only input tokens are billed
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -14,7 +16,7 @@ class Settings(BaseSettings):
     ai_gateway_url: str = "https://ai-gateway.vercel.sh/v1/evaluate"
     ai_gateway_api_key: SecretStr = SecretStr("")
     jev_model: str = "typesafe-ai/jev"
-    jev_input_usd_per_million: float = Field(default=0.042, ge=0)
+    jev_input_usd_per_million: float = Field(default=DEFAULT_JEV_INPUT_USD_PER_MILLION, ge=0)
     jev_timeout_s: float = Field(default=60, gt=0)
 
     db_path: str = "classifier.db"

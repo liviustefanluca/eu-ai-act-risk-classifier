@@ -1,0 +1,7 @@
+# Decision thresholds. Change only together with an eval run (make eval-live && make sweep).
+# Triggers count as yes at >= trigger_yes and as no at <= trigger_no; in between is uncertain.
+# Exceptions (Art. 2 exclusions, Art. 6(3)) are claimed only at >= exception_yes.
+version: "p1"
+trigger_yes: 0.6
+trigger_no: 0.15
+exception_yes: 0.85

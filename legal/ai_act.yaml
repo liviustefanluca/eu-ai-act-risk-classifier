@@ -1,0 +1,463 @@
+# Legal corpus for the classifier. Every id in classifier.question_ids.ALL_CORPUS_IDS must appear here.
+# Summaries paraphrase the original text of Regulation (EU) 2024/1689 as published in the Official
+# Journal; they keep the legal key terms but are not quotes. Later amendments are not reflected.
+version: "2024-1689-v1"
+source: "Regulation (EU) 2024/1689 (AI Act), Official Journal L, 12.7.2024. Paraphrases, not quotes."
+entries:
+  # ------------------------------------------------------------------ Article 2: scope
+  - id: art2
+    ref: "Article 2"
+    title: "Scope"
+    summary: >-
+      Sets out who the Regulation reaches: providers placing AI systems on the EU market or putting them
+      into service, deployers established in the Union, and third-country providers and deployers whose
+      system output is used in the Union. Later paragraphs carve out exclusions, such as exclusively
+      military uses, pure scientific research and purely personal use.
+    url: "https://artificialintelligenceact.eu/article/2/"
+  - id: art2_3
+    ref: "Article 2(3)"
+    title: "Military, defence and national security"
+    summary: >-
+      AI systems placed on the market, put into service or used, with or without modification, exclusively
+      for military, defence or national security purposes fall outside the Regulation, whoever carries out
+      those activities. A system that also has civilian or law-enforcement uses stays in scope for them.
+    url: "https://artificialintelligenceact.eu/article/2/"
+  - id: art2_6
+    ref: "Article 2(6)"
+    title: "Scientific research and development"
+    summary: >-
+      AI systems and models, and their output, that are specifically developed and put into service for
+      the sole purpose of scientific research and development are excluded from the Regulation.
+    url: "https://artificialintelligenceact.eu/article/2/"
+  - id: art2_8
+    ref: "Article 2(8)"
+    title: "Research, testing and development before market"
+    summary: >-
+      Research, testing and development activity on AI systems or models before they are placed on the
+      market or put into service is excluded, while other Union law still applies to it. Testing in
+      real-world conditions does not benefit from this exclusion.
+    url: "https://artificialintelligenceact.eu/article/2/"
+  - id: art2_10
+    ref: "Article 2(10)"
+    title: "Purely personal non-professional use"
+    summary: >-
+      The obligations of deployers do not apply to natural persons who use AI systems in the course of a
+      purely personal, non-professional activity. The obligations of the provider of the same system are
+      not lifted by this exclusion.
+    url: "https://artificialintelligenceact.eu/article/2/"
+  # ------------------------------------------------------------------ Article 5: prohibited practices
+  - id: art5
+    ref: "Article 5"
+    title: "Prohibited AI practices"
+    summary: >-
+      Lists AI practices that may not be placed on the market, put into service or used in the Union
+      because of their unacceptable risk to fundamental rights, from manipulative techniques and social
+      scoring to real-time remote biometric identification for law enforcement in publicly accessible
+      spaces.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_a
+    ref: "Article 5(1)(a)"
+    title: "Subliminal, manipulative or deceptive techniques"
+    summary: >-
+      Forbids AI that uses subliminal techniques beyond a person's consciousness, or purposefully
+      manipulative or deceptive techniques, aiming at or resulting in a material distortion of behaviour
+      by appreciably impairing informed decision-making, so that people take decisions they otherwise
+      would not, in a way that causes or is reasonably likely to cause significant harm.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_b
+    ref: "Article 5(1)(b)"
+    title: "Exploitation of vulnerabilities"
+    summary: >-
+      Forbids AI that exploits the vulnerabilities of a natural person or a specific group arising from
+      their age, disability or a specific social or economic situation, aiming at or resulting in a
+      material distortion of their behaviour that causes or is reasonably likely to cause significant harm.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_c
+    ref: "Article 5(1)(c)"
+    title: "Social scoring"
+    summary: >-
+      Forbids evaluating or classifying natural persons or groups over a certain period on the basis of
+      their social behaviour or known, inferred or predicted personal or personality characteristics,
+      where the resulting social score leads to detrimental or unfavourable treatment in unrelated social
+      contexts, or to treatment that is unjustified or disproportionate to the behaviour or its gravity.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_d
+    ref: "Article 5(1)(d)"
+    title: "Crime prediction based solely on profiling"
+    summary: >-
+      Forbids risk assessments of natural persons that assess or predict the risk of committing a criminal
+      offence based solely on profiling or on assessing personality traits and characteristics. Systems
+      that support a human assessment of involvement in a criminal activity already grounded in objective
+      and verifiable facts directly linked to that activity are not caught.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_e
+    ref: "Article 5(1)(e)"
+    title: "Untargeted scraping of facial images"
+    summary: >-
+      Forbids AI that creates or expands facial recognition databases through the untargeted scraping of
+      facial images from the internet or CCTV footage.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_f
+    ref: "Article 5(1)(f)"
+    title: "Emotion recognition in workplace and education"
+    summary: >-
+      Forbids AI that infers the emotions of natural persons in the areas of the workplace and education
+      institutions, unless the system is intended to be put in place or placed on the market for medical
+      or safety reasons.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_g
+    ref: "Article 5(1)(g)"
+    title: "Biometric categorisation by sensitive attributes"
+    summary: >-
+      Forbids biometric categorisation systems that sort individual natural persons on the basis of their
+      biometric data to deduce or infer race, political opinions, trade union membership, religious or
+      philosophical beliefs, sex life or sexual orientation. Labelling or filtering lawfully acquired
+      biometric datasets, and categorising biometric data in the area of law enforcement, are not caught.
+    url: "https://artificialintelligenceact.eu/article/5/"
+  - id: art5_1_h
+    ref: "Article 5(1)(h)"
+    title: "Real-time remote biometric identification for law enforcement"
+    summary: >-
+      Forbids using real-time remote biometric identification systems in publicly accessible spaces for
+      law enforcement, unless strictly necessary for one of three objectives: the targeted search for
+      specific victims of abduction, trafficking or sexual exploitation, or for missing persons; preventing
+      a specific, substantial and imminent threat to life or physical safety, or a genuine terrorist
+      threat; or locating or identifying a suspect of an Annex II offence punishable by at least four
+      years' custody. Permitted uses also need prior authorisation and the safeguards of Art. 5(2)-(7).
+    url: "https://artificialintelligenceact.eu/article/5/"
+  # ------------------------------------------------------------------ Article 6: classification
+  - id: art6_1
+    ref: "Article 6(1)"
+    title: "High-risk via Annex I products"
+    summary: >-
+      An AI system is high-risk when two conditions are both met: it is a product, or is intended to be a
+      safety component of a product, covered by the Union harmonisation legislation in Annex I; and that
+      product must pass a third-party conformity assessment under that legislation before being placed on
+      the market or put into service.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_1_a
+    ref: "Article 6(1)(a)"
+    title: "Product or safety component under Annex I"
+    summary: >-
+      First condition: the AI system is intended to be used as a safety component of a product, or is
+      itself a product, covered by the Union harmonisation legislation listed in Annex I, for example
+      machinery, toys, lifts, radio equipment, pressure equipment, personal protective equipment, medical
+      devices, in vitro diagnostic medical devices, civil aviation, motor vehicles, marine equipment and
+      rail systems.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_1_b
+    ref: "Article 6(1)(b)"
+    title: "Third-party conformity assessment"
+    summary: >-
+      Second condition: the product whose safety component is the AI system, or the AI system itself as a
+      product, has to undergo a third-party conformity assessment under the Annex I legislation in order
+      to be placed on the market or put into service.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_2
+    ref: "Article 6(2)"
+    title: "High-risk via Annex III"
+    summary: >-
+      Besides the Annex I route, AI systems referred to in Annex III are also considered high-risk, subject
+      to the derogation in Article 6(3).
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3
+    ref: "Article 6(3)"
+    title: "Derogation for Annex III systems"
+    summary: >-
+      An Annex III system is not high-risk where it poses no significant risk of harm to the health, safety
+      or fundamental rights of natural persons, including by not materially influencing the outcome of
+      decision making. The derogation needs at least one of the conditions in points (a) to (d) and never
+      applies where the system performs profiling of natural persons.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3_a
+    ref: "Article 6(3)(a)"
+    title: "Narrow procedural task"
+    summary: >-
+      The derogation can apply where the AI system is intended to perform a narrow procedural task, such as
+      turning unstructured data into structured data, sorting incoming documents into categories or
+      detecting duplicates among many applications.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3_b
+    ref: "Article 6(3)(b)"
+    title: "Improving a completed human activity"
+    summary: >-
+      The derogation can apply where the AI system is intended to improve the result of a human activity
+      that was previously completed, adding only a layer on top of it, such as polishing the language of a
+      document a person already drafted.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3_c
+    ref: "Article 6(3)(c)"
+    title: "Detecting decision-making patterns"
+    summary: >-
+      The derogation can apply where the AI system is intended to detect decision-making patterns, or
+      deviations from earlier patterns, and is not meant to replace or influence the previously completed
+      human assessment without proper human review.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3_d
+    ref: "Article 6(3)(d)"
+    title: "Preparatory task"
+    summary: >-
+      The derogation can apply where the AI system is intended to perform a preparatory task to an
+      assessment relevant for an Annex III use case, such as file handling, indexing, searching, text or
+      speech processing, or translating initial documents.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_3_profiling
+    ref: "Article 6(3), third subparagraph"
+    title: "Profiling always high-risk"
+    summary: >-
+      Notwithstanding the derogation, an Annex III system that performs profiling of natural persons is
+      always considered high-risk. Profiling has the GDPR Article 4(4) meaning: automated processing of
+      personal data to evaluate personal aspects, in particular to analyse or predict work performance,
+      economic situation, health, personal preferences, interests, reliability, behaviour, location or
+      movements.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  - id: art6_4
+    ref: "Article 6(4)"
+    title: "Documenting a non-high-risk assessment"
+    summary: >-
+      A provider that considers an Annex III system not to be high-risk must document that assessment
+      before placing the system on the market or putting it into service, is subject to the registration
+      obligation in Article 49(2), and must hand the documentation to national competent authorities on
+      request.
+    url: "https://artificialintelligenceact.eu/article/6/"
+  # ------------------------------------------------------------------ Article 49: registration
+  - id: art49_2
+    ref: "Article 49(2)"
+    title: "Registering an Article 6(3) system"
+    summary: >-
+      Before placing on the market or putting into service an AI system that the provider has concluded is
+      not high-risk under Article 6(3), the provider, or its authorised representative where applicable,
+      must register itself and the system in the EU database referred to in Article 71.
+    url: "https://artificialintelligenceact.eu/article/49/"
+  # ------------------------------------------------------------------ Article 50: transparency
+  - id: art50_1
+    ref: "Article 50(1)"
+    title: "Systems interacting with natural persons"
+    summary: >-
+      Providers must design AI systems intended to interact directly with natural persons so that those
+      persons are told they are dealing with an AI system, unless that is obvious to a reasonably
+      well-informed, observant and circumspect person from the context. Systems authorised by law for
+      criminal-offence purposes are exempt unless the public can use them to report a crime.
+    url: "https://artificialintelligenceact.eu/article/50/"
+  - id: art50_2
+    ref: "Article 50(2)"
+    title: "Marking synthetic content"
+    summary: >-
+      Providers of AI systems, including general-purpose AI systems, that generate synthetic audio, image,
+      video or text must ensure the outputs are marked in a machine-readable format and detectable as
+      artificially generated or manipulated, as far as technically feasible. Systems that only assist
+      standard editing or do not substantially alter the input or its semantics, and uses authorised by law
+      for criminal-offence purposes, are exempt.
+    url: "https://artificialintelligenceact.eu/article/50/"
+  - id: art50_3
+    ref: "Article 50(3)"
+    title: "Emotion recognition and biometric categorisation disclosure"
+    summary: >-
+      Deployers of an emotion recognition system or a biometric categorisation system must inform the
+      natural persons exposed to it about its operation and process personal data in line with EU data
+      protection law. Systems permitted by law to detect, prevent or investigate criminal offences are
+      exempt, subject to safeguards.
+    url: "https://artificialintelligenceact.eu/article/50/"
+  - id: art50_4
+    ref: "Article 50(4)"
+    title: "Deep fakes and public-interest text"
+    summary: >-
+      Deployers of AI systems that generate or manipulate image, audio or video content constituting a deep
+      fake must disclose that it is artificially generated or manipulated, in a limited way for evidently
+      artistic, creative, satirical or fictional works. Deployers of AI that generates or manipulates text
+      published to inform the public on matters of public interest must disclose this too, unless the text
+      underwent human review or editorial control and someone holds editorial responsibility. Uses
+      authorised by law for criminal-offence purposes are exempt.
+    url: "https://artificialintelligenceact.eu/article/50/"
+  # ------------------------------------------------------------------ Annex III: high-risk areas
+  - id: annex3_1_a
+    ref: "Annex III, point 1(a)"
+    title: "Remote biometric identification"
+    summary: >-
+      Remote biometric identification systems, in so far as their use is permitted under Union or national
+      law. Biometric verification whose sole purpose is to confirm that a specific natural person is the
+      person he or she claims to be is excluded.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_1_b
+    ref: "Annex III, point 1(b)"
+    title: "Biometric categorisation by sensitive attributes"
+    summary: >-
+      AI systems intended for biometric categorisation according to sensitive or protected attributes or
+      characteristics, based on inferring those attributes or characteristics, where the use is permitted
+      under Union or national law.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_1_c
+    ref: "Annex III, point 1(c)"
+    title: "Emotion recognition"
+    summary: >-
+      AI systems intended to be used for emotion recognition, where the use is permitted under Union or
+      national law.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_2
+    ref: "Annex III, point 2"
+    title: "Critical infrastructure"
+    summary: >-
+      AI systems intended to serve as safety components in the management and operation of critical
+      digital infrastructure, road traffic, or the supply of water, gas, heating or electricity.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_3_a
+    ref: "Annex III, point 3(a)"
+    title: "Access and admission to education"
+    summary: >-
+      AI systems intended to determine access or admission to, or to assign natural persons to, educational
+      and vocational training institutions at all levels.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_3_b
+    ref: "Annex III, point 3(b)"
+    title: "Evaluating learning outcomes"
+    summary: >-
+      AI systems intended to evaluate learning outcomes, including where those outcomes steer the learning
+      process of natural persons, in educational and vocational training institutions at all levels.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_3_c
+    ref: "Annex III, point 3(c)"
+    title: "Assessing the appropriate level of education"
+    summary: >-
+      AI systems intended to assess the appropriate level of education an individual will receive or be
+      able to access, in the context of or within educational and vocational training institutions.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_3_d
+    ref: "Annex III, point 3(d)"
+    title: "Monitoring prohibited behaviour during tests"
+    summary: >-
+      AI systems intended for monitoring and detecting prohibited behaviour of students during tests in the
+      context of or within educational and vocational training institutions.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_4_a
+    ref: "Annex III, point 4(a)"
+    title: "Recruitment and selection"
+    summary: >-
+      AI systems intended for the recruitment or selection of natural persons, notably to place targeted
+      job advertisements, to analyse and filter job applications, and to evaluate candidates.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_4_b
+    ref: "Annex III, point 4(b)"
+    title: "Decisions in work relationships"
+    summary: >-
+      AI systems intended to make decisions affecting the terms of work-related relationships or the
+      promotion or termination of work-related contracts, to allocate tasks based on individual behaviour
+      or personal traits or characteristics, or to monitor and evaluate the performance and behaviour of
+      persons in such relationships.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_5_a
+    ref: "Annex III, point 5(a)"
+    title: "Eligibility for public benefits and services"
+    summary: >-
+      AI systems intended to be used by or on behalf of public authorities to evaluate whether natural
+      persons are eligible for essential public assistance benefits and services, including healthcare
+      services, and to grant, reduce, revoke or reclaim them.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_5_b
+    ref: "Annex III, point 5(b)"
+    title: "Creditworthiness and credit scoring"
+    summary: >-
+      AI systems intended to evaluate the creditworthiness of natural persons or establish their credit
+      score, with the exception of AI systems used to detect financial fraud.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_5_c
+    ref: "Annex III, point 5(c)"
+    title: "Life and health insurance"
+    summary: >-
+      AI systems intended for risk assessment and pricing in relation to natural persons in life and health
+      insurance.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_5_d
+    ref: "Annex III, point 5(d)"
+    title: "Emergency calls, dispatch and triage"
+    summary: >-
+      AI systems intended to evaluate and classify emergency calls by natural persons, or to dispatch or set
+      priorities in dispatching emergency first response services such as police, firefighters and medical
+      aid, as well as emergency healthcare patient triage systems.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_6_a
+    ref: "Annex III, point 6(a)"
+    title: "Risk of becoming a crime victim"
+    summary: >-
+      AI systems intended to be used by or on behalf of law enforcement authorities, or by Union bodies
+      supporting them, to assess the risk of a natural person becoming the victim of criminal offences.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_6_b
+    ref: "Annex III, point 6(b)"
+    title: "Polygraphs in law enforcement"
+    summary: >-
+      AI systems intended to be used by or on behalf of law enforcement authorities, or by Union bodies
+      supporting them, as polygraphs or similar tools.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_6_c
+    ref: "Annex III, point 6(c)"
+    title: "Reliability of evidence"
+    summary: >-
+      AI systems intended to be used by or on behalf of law enforcement authorities, or by Union bodies
+      supporting them, to evaluate the reliability of evidence when investigating or prosecuting criminal
+      offences.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_6_d
+    ref: "Annex III, point 6(d)"
+    title: "Risk of offending or re-offending"
+    summary: >-
+      AI systems used by or on behalf of law enforcement authorities, or by Union bodies supporting them,
+      to assess the risk of a natural person offending or re-offending not solely on the basis of profiling
+      under Article 3(4) of Directive (EU) 2016/680, or to assess personality traits and characteristics or
+      past criminal behaviour of natural persons or groups.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_6_e
+    ref: "Annex III, point 6(e)"
+    title: "Profiling in criminal investigations"
+    summary: >-
+      AI systems used by or on behalf of law enforcement authorities, or by Union bodies supporting them,
+      for profiling natural persons under Article 3(4) of Directive (EU) 2016/680 while detecting,
+      investigating or prosecuting criminal offences.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_7_a
+    ref: "Annex III, point 7(a)"
+    title: "Polygraphs in migration and border control"
+    summary: >-
+      AI systems intended to be used by or on behalf of competent public authorities, or by Union bodies,
+      as polygraphs or similar tools in migration, asylum and border control management.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_7_b
+    ref: "Annex III, point 7(b)"
+    title: "Migration, security and health risk assessment"
+    summary: >-
+      AI systems used by or on behalf of competent public authorities, or by Union bodies, to assess a risk,
+      including a security risk, a risk of irregular migration or a health risk, posed by a natural person
+      who intends to enter or has entered the territory of a Member State.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_7_c
+    ref: "Annex III, point 7(c)"
+    title: "Asylum, visa and residence applications"
+    summary: >-
+      AI systems used by or on behalf of competent public authorities, or by Union bodies, to assist in
+      examining applications for asylum, visas or residence permits and related complaints on the
+      eligibility of applicants, including assessing the reliability of evidence.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_7_d
+    ref: "Annex III, point 7(d)"
+    title: "Identifying persons in migration and border control"
+    summary: >-
+      AI systems used by or on behalf of competent public authorities, or by Union bodies, in migration,
+      asylum or border control management to detect, recognise or identify natural persons, except for the
+      verification of travel documents.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_8_a
+    ref: "Annex III, point 8(a)"
+    title: "Administration of justice"
+    summary: >-
+      AI systems intended to be used by or on behalf of a judicial authority to assist in researching and
+      interpreting facts and the law and in applying the law to a concrete set of facts, or used in a
+      similar way in alternative dispute resolution.
+    url: "https://artificialintelligenceact.eu/annex/3/"
+  - id: annex3_8_b
+    ref: "Annex III, point 8(b)"
+    title: "Influencing elections and referenda"
+    summary: >-
+      AI systems intended to influence the outcome of an election or referendum or the voting behaviour of
+      natural persons when they vote. Tools whose output natural persons are not directly exposed to, such
+      as tools that organise, optimise or structure political campaigns administratively or logistically,
+      are excluded.
+    url: "https://artificialintelligenceact.eu/annex/3/"
