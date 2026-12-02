@@ -59,3 +59,15 @@ security-relevant paths.
   prohibited case is predicted as merely high-risk.
 - **Changed:** ignored `evals/results/` in git.
 - **Labels:** the 20 expected outcomes are v0 labels by the engineer. The user reviews them before the live run.
+
+## REST adapter (`classifier/api.py`)
+- **Wrote:** 13 routes, one principal dependency (demo headers or bearer), one DomainError → status handler,
+  OpenAPI texts that state the human-decision rules. 33 tests, 100% coverage.
+- **Checked:** the factory refuses to start if demo mode and sandboxes disagree, so a production config can't
+  expose the header-based demo identity. Only method, path, status and code are logged, never bodies or sandbox
+  ids.
+- **Found by the agent, kept:** with `from __future__ import annotations`, FastAPI can't resolve a dependency
+  defined inside the factory and silently turns it into a query parameter. It used the default-value form and
+  added a test that would catch the regression. 422 bodies echo the input back to the caller only, which is
+  the FastAPI default.
+- **Changed:** nothing.
